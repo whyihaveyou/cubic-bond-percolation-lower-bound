@@ -22,7 +22,7 @@
 \PAPERNUM{0}
 \DOI{10.1214/YY-TN}
 
-\ABSTRACT{In bond percolation on the simple cubic lattice, each edge is open with probability $p$, independently of all others. The critical probability $p_c$, above which an infinite open cluster appears, is not known exactly. Simulations place it near $0.2488$, while the classical rigorous lower bound comes from counting self-avoiding walks, a method that cannot go beyond $0.2188$. We prove $p_c\ge0.22251$. Instead of counting all walks from the origin, we count only shortest open paths. Such a path cannot use an open shortcut, and at each turn, where it changes direction, it must not lose against the two-edge detour around the turn. The main step is an exact estimate showing that every turn lowers the weight of a path by a factor $1-p^2/2$, even when several detours share a vertex. The resulting bound is evaluated with a finite transfer matrix and verified in exact integer arithmetic.}
+\ABSTRACT{In bond percolation on the simple cubic lattice, each edge is open with probability $p$, independently of all others. The critical probability $p_c$, above which an infinite open cluster appears, is not known exactly. Simulations give $p_c=0.24881182(10)$, while the classical rigorous lower bound comes from counting self-avoiding walks, a method that gives at most $1/\mu\approx0.2135$ even with the exact connective constant $\mu$. We prove $p_c\ge0.22251$. Instead of counting all walks from the origin, we count only shortest open paths. Such a path cannot use an open shortcut, and at each turn, where it changes direction, it must not lose against the two-edge detour around the turn. The main step is an exact estimate showing that every turn lowers the weight of a path by a factor $1-p^2/2$, even when several detours share a vertex. The resulting bound is evaluated with a finite transfer matrix and verified in exact integer arithmetic.}
 
 \newcommand{\Z}{\mathbb Z}
 \newcommand{\PP}{\mathbb P}
@@ -37,10 +37,10 @@ Bernoulli bond percolation is the simplest model of a random medium. Every edge 
 \[
  \theta(p)=\PP_p(|C(0)|=\infty),\qquad p_c=\inf\{p:\theta(p)>0\}.
 \]
-Broadbent and Hammersley \cite{BH57} showed that $0<p_c<1$. On the square lattice planar duality gives the exact value $p_c=1/2$ \cite{Kes80}. No such structure is available in three dimensions, and the value of $p_c^{\mathrm{bond}}(\Z^3)$ is unknown. High-precision simulations give $p_c\approx0.24881182$ \cite{LZ98,WZZGD13}, and Ball obtained the interval $[0.2485,0.2490]$ with $99.9999\%$ statistical confidence \cite{Bal14}. See \cite{Gri99} for the general theory.
+Broadbent and Hammersley \cite{BH57} showed that $0<p_c<1$. On the square lattice planar duality gives the exact value $p_c=1/2$ \cite{Kes80}. No such structure is available in three dimensions, and the value of $p_c^{\mathrm{bond}}(\Z^3)$ is unknown. High-precision simulations give $p_c=0.2488126(5)$ \cite{LZ98} and $p_c=0.24881182(10)$ \cite{WZZGD13}. Ball obtained the interval $[0.2485,0.2490]$ with $99.9999\%$ statistical confidence \cite{Bal14}, extending a method developed for planar lattices \cite{RW07}. See \cite{Gri99} for the general theory.
 
 \paragraph{Rigorous bounds.}
-Bounds that hold with certainty are much weaker. The best upper bound, $p_c\le2\sin(\pi/18)=0.34729\ldots$, comes from comparing $\Z^3$ with the triangular lattice \cite{YW21}. The classical lower bound is due to Hammersley \cite{Ham57}. Every vertex of $C(0)$ is the endpoint of an open self-avoiding walk from $0$, so $\E_p|C(0)|\le\sum_nc_np^n$, where $c_n$ is the number of $n$-step self-avoiding walks. This sum is finite for $p<1/\mu$, where $\mu=\lim c_n^{1/n}$ is the connective constant. With the bound $\mu\le4.7387$ of P\"onitz and Tittmann \cite{PT00}, this gives $p_c\ge0.21102$. We call this the \emph{self-avoiding-walk bound}. Since Hara, Slade and Sokal proved $\mu\ge4.572140$ \cite{HSS93}, no better count of self-avoiding walks can push it beyond $1/4.572140=0.21871\ldots$. To go further one has to use more of the structure of percolation than the existence of an open walk. For site percolation on $\Z^3$, Georgakopoulos and Panagiotis did so with lattice-animal counts and proved $p_c^{\mathrm{site}}>0.2522$ \cite{GP23}.
+Bounds that hold with certainty are much weaker. The best upper bound, $p_c\le2\sin(\pi/18)=0.34729\ldots$, comes from comparing $\Z^3$ with the triangular lattice \cite{YW21}. The classical lower bound is due to Hammersley \cite{Ham57}. Every vertex of $C(0)$ is the endpoint of an open self-avoiding walk from $0$, so $\E_p|C(0)|\le\sum_nc_np^n$, where $c_n$ is the number of $n$-step self-avoiding walks. This sum is finite for $p<1/\mu$, where $\mu=\lim c_n^{1/n}$ is the connective constant. With the bound $\mu\le4.7387$ of P\"onitz and Tittmann \cite{PT00}, this gives $p_c\ge0.21102$. We call this the \emph{self-avoiding-walk bound}; see \cite{MS13} for the background on self-avoiding walks. Numerically $\mu=4.684039931(27)$ \cite{Cli13}, so even the exact value of $\mu$ would only give $p_c\ge0.213491$. Rigorously, the bound $\mu\ge4.572140$ of Hara, Slade and Sokal \cite{HSS93} shows that no count of self-avoiding walks can push it beyond $1/4.572140=0.21871\ldots$. To go further one has to use more of the structure of percolation than the existence of an open walk. In two dimensions this was done for site percolation on the square lattice by van den Berg and Ermakov \cite{vdBE96}. For site percolation on $\Z^3$, Georgakopoulos and Panagiotis did so with lattice-animal counts and proved $p_c^{\mathrm{site}}>0.2522$ \cite{GP23}.
 
 \paragraph{Main result.}
 To our knowledge, the following is the first lower bound on $p_c^{\mathrm{bond}}(\Z^3)$ beyond the self-avoiding-walk bound.
@@ -56,7 +56,7 @@ For every $p<L_{14}$ the expected cluster size $\E_p|C(0)|$ is finite, and $\PP_
 \]
 \end{theorem}
 
-The bound exceeds the largest possible self-avoiding-walk bound by more than $0.0037$. The proof is computer-assisted: one step checks a finite inequality for a matrix with about $8.4$ million rows, in exact integer arithmetic.
+The bound exceeds the self-avoiding-walk bound with the numerical value of $\mu$ by $0.009$, and its rigorous ceiling $1/4.572140$ by more than $0.0037$. By the sharpness of the phase transition \cite{Men86,AB87,DCT16}, finiteness of $\E_p|C(0)|$ and $p<p_c$ are equivalent, so Theorem~\ref{th:main} is a statement about the same threshold. The proof is computer-assisted: one step checks a finite inequality for a matrix with about $8.4$ million rows, in exact integer arithmetic.
 
 \begin{figure}[t]
 \centering
@@ -82,14 +82,14 @@ The resulting bound on the selection probability of a walk depends on the whole 
 
 \begin{table}[t]
 \centering
-\caption{Rigorous lower bounds for $p_c^{\mathrm{bond}}(\Z^3)$ from path counting. Row~2 is the largest value the self-avoiding-walk bound can reach. Rows~3--6 use selected geodesics with the stated constraints and memory $m$.}
+\caption{Rigorous lower bounds for $p_c^{\mathrm{bond}}(\Z^3)$ from path counting. Row~2 is $1/\mu$ for the numerical value $\mu=4.684039931(27)$ \cite{Cli13}, the limit of the self-avoiding-walk bound. Rows~3--6 use selected geodesics with the stated constraints and memory $m$.}
 \label{tab:ablation}
 \begin{tabular}{@{}rllr@{}}
 \toprule
  & method & $m$ & bound \\
 \midrule
 1 & self-avoiding walks, $\mu\le 4.7387$ \cite{Ham57,PT00} & -- & $0.211028$\\
-2 & self-avoiding walks, any $\mu\ge4.572140$ \cite{HSS93} & -- & $0.218716$\\
+2 & self-avoiding walks, numerical $\mu$ \cite{Cli13} & -- & $0.213491$\\
 3 & selected geodesics, chords only & 10 & $0.218571$\\
 4 & selected geodesics, chords only & 14 & $0.219606$\\
 5 & selected geodesics, chords and midpoint groups & 10 & $0.221376$\\
@@ -259,9 +259,9 @@ Hence $(M_{14}(p)^n\mathbf1)_\varnothing\le\rho^nh_\varnothing/\min_uh_u$, and \
 
 \section{Discussion}\label{sec:remarks}
 
-Together with \cite{YW21}, Theorem~\ref{th:main} confines the bond threshold of the cubic lattice to $0.22251\le p_c\le0.34730$. The numerical value $0.2488$ lies much closer to the lower end.
+Together with \cite{YW21}, Theorem~\ref{th:main} confines the bond threshold of the cubic lattice to $0.22251\le p_c\le0.34730$. The numerical value $0.24881182(10)$ \cite{WZZGD13} lies much closer to the lower end.
 
-Table~\ref{tab:ablation} shows where the gain comes from. Chords alone pass the self-avoiding-walk bound only from memory $m=11$ on. Midpoint groups add about $0.003$, and increasing the memory from $10$ to $14$ adds about $0.001$. A natural next step is to include three-edge detours around $1\times2$ rectangles. This requires a version of Lemma~\ref{lem:group} for detours that share edges away from the path.
+Table~\ref{tab:ablation} shows where the gain comes from. Chords alone already exceed the self-avoiding-walk bound with the numerical value of $\mu$, and from memory $m=11$ on they also exceed its rigorous ceiling $1/4.572140$. Midpoint groups add about $0.003$, and increasing the memory from $10$ to $14$ adds about $0.001$. A natural next step is to include three-edge detours around $1\times2$ rectangles. This requires a version of Lemma~\ref{lem:group} for detours that share edges away from the path.
 
 Edge independence enters in Proposition~\ref{prop:path} and Lemma~\ref{lem:group}. The same scheme applies to site percolation, with the same tie-break rule and a different factor per turn, where it can be compared with \cite{GP23}. Dependent models, such as random-cluster measures, would need a conditional form of Lemma~\ref{lem:group}.
 
@@ -279,9 +279,17 @@ runs check~(ii). The script \texttt{verify\_paper.py} reruns all checks and comp
 
 \begin{thebibliography}{99}
 
+\bibitem{AB87} Aizenman, M. and Barsky, D. J.: Sharpness of the phase transition in percolation models. \emph{Comm. Math. Phys.} \textbf{108}, (1987), 489--526. \DOI{10.1007/BF01212322}
+
 \bibitem{Bal14} Ball, T.: Rigorous confidence intervals on critical thresholds in $3$ dimensions. \emph{J. Stat. Phys.} \textbf{156}, (2014), 574--585. \DOI{10.1007/s10955-014-1018-7}
 
+\bibitem{vdBE96} van den Berg, J. and Ermakov, A.: A new lower bound for the critical probability of site percolation on the square lattice. \emph{Random Structures Algorithms} \textbf{8}, (1996), 199--212. \DOI{10.1002/(SICI)1098-2418(199605)8:3<199::AID-RSA4>3.0.CO;2-T}
+
 \bibitem{BH57} Broadbent, S. R. and Hammersley, J. M.: Percolation processes. I. Crystals and mazes. \emph{Proc. Cambridge Philos. Soc.} \textbf{53}, (1957), 629--641. \DOI{10.1017/S0305004100032680}
+
+\bibitem{Cli13} Clisby, N.: Calculation of the connective constant for self-avoiding walks via the pivot algorithm. \emph{J. Phys. A} \textbf{46}, (2013), 245001. \DOI{10.1088/1751-8113/46/24/245001}
+
+\bibitem{DCT16} Duminil-Copin, H. and Tassion, V.: A new proof of the sharpness of the phase transition for Bernoulli percolation on $\mathbb Z^d$. \emph{Enseign. Math.} \textbf{62}, (2016), 199--206. \DOI{10.4171/LEM/62-1/2-12}
 
 \bibitem{GP23} Georgakopoulos, A. and Panagiotis, C.: On the exponential growth rates of lattice animals and interfaces. \emph{Combin. Probab. Comput.} \textbf{32}, (2023), 912--955. \DOI{10.1017/S0963548323000214}
 
@@ -295,7 +303,13 @@ runs check~(ii). The script \texttt{verify\_paper.py} reruns all checks and comp
 
 \bibitem{LZ98} Lorenz, C. D. and Ziff, R. M.: Precise determination of the bond percolation thresholds and finite-size scaling corrections for the sc, fcc, and bcc lattices. \emph{Phys. Rev. E} \textbf{57}, (1998), 230--236. \DOI{10.1103/PhysRevE.57.230}
 
+\bibitem{MS13} Madras, N. and Slade, G.: \emph{The Self-Avoiding Walk}. Modern Birkh\"auser Classics, Birkh\"auser, New York, 2013. Reprint of the 1993 original. \DOI{10.1007/978-1-4614-6025-1}
+
+\bibitem{Men86} Menshikov, M. V.: Coincidence of critical points in percolation problems. \emph{Soviet Math. Dokl.} \textbf{33}, (1986), 856--859.
+
 \bibitem{PT00} P\"onitz, A. and Tittmann, P.: Improved upper bounds for self-avoiding walks in $\mathbb Z^d$. \emph{Electron. J. Combin.} \textbf{7}, (2000), Research Paper 21. \DOI{10.37236/1499}
+
+\bibitem{RW07} Riordan, O. and Walters, M.: Rigorous confidence intervals for critical probabilities. \emph{Phys. Rev. E} \textbf{76}, (2007), 011110. \DOI{10.1103/PhysRevE.76.011110}
 
 \bibitem{SBB11} Schram, R. D., Barkema, G. T. and Bisseling, R. H.: Exact enumeration of self-avoiding walks. \emph{J. Stat. Mech. Theory Exp.} (2011), P06019. \DOI{10.1088/1742-5468/2011/06/P06019}
 

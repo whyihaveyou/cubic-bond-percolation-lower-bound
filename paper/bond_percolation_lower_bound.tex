@@ -9,15 +9,15 @@
 \TITLE{A computer-assisted lower bound for the bond percolation threshold of the cubic lattice}
 
 \AUTHORS{%
-  Zhongpu~Qiu\footnote{School of Systems Science, Beijing Normal University, Beijing 100875, China; Shanghai Artificial Intelligence Laboratory, Shanghai, China. Corresponding author.\newline \EMAIL{slszqzp@outlook.com}}
+  Zhongpu~Qiu\footnote{School of Systems Science, Beijing Normal University, Beijing 100875, China; Shanghai Artificial Intelligence Laboratory, Shanghai 200232, China. Corresponding author.\newline \EMAIL{slszqzp@outlook.com}}
   \and
   Yuan~Jiang\footnote{School of Systems Science, Beijing Normal University, Beijing 100875, China.}
   \and
   Sheng~Fang\footnotemark[2]
   \and
-  Hongxia~Hao\footnote{Shanghai Artificial Intelligence Laboratory, Shanghai, China. Corresponding author.\newline \EMAIL{haohongxia@pjlab.org.cn}}
+  Hongxia~Hao\footnote{Shanghai Artificial Intelligence Laboratory, Shanghai 200232, China. Corresponding author.\newline \EMAIL{haohongxia@pjlab.org.cn}}
   \and
-  Jingfang~Fan\footnote{School of Systems Science, Beijing Normal University, Beijing 100875, China. Corresponding author.\newline \EMAIL{jingfang@bnu.edu.cn}}}%AUTHORS
+  Jingfang~Fan\footnote{School of Systems Science, Beijing Normal University, Beijing 100875, China; Potsdam Institute for Climate Impact Research, Potsdam 14412, Germany. Corresponding author.\newline \EMAIL{jingfang@bnu.edu.cn}}}%AUTHORS
 
 \KEYWORDS{bond percolation ; critical probability ; simple cubic lattice ; self-avoiding walk ; computer-assisted proof}
 
@@ -272,7 +272,7 @@ Together with \cite{YW21}, Theorem~\ref{th:main} confines the bond threshold of 
 
 Table~\ref{tab:ablation} shows where the gain comes from. Chords alone already exceed the self-avoiding-walk bound with the numerical value of $\mu$, and from memory $m=11$ on they also exceed its rigorous ceiling $1/4.572140$. Midpoint groups add about $0.003$, and increasing the memory from $10$ to $14$ adds about $0.001$. A natural next step is to include three-edge detours around $1\times2$ rectangles. This requires a version of Lemma~\ref{lem:group} for detours that share edges away from the path.
 
-Edge independence enters in Proposition~\ref{prop:path} and Lemma~\ref{lem:group}. The same scheme applies to site percolation, with the same tie-break rule and a different factor per turn, where it can be compared with \cite{GP23}. Dependent models, such as random-cluster measures, would need a conditional form of Lemma~\ref{lem:group}.
+The same idea, that a shortest path forbids the edges spanned by its vertices, also gives the high-temperature side of the recent bounds on the critical point of the three-dimensional Ising model \cite{Qiu26}. Edge independence enters in Proposition~\ref{prop:path} and Lemma~\ref{lem:group}. The same scheme applies to site percolation, with the same tie-break rule and a different factor per turn, where it can be compared with \cite{GP23}. Dependent models, such as random-cluster measures, would need a conditional form of Lemma~\ref{lem:group}.
 
 \section{Code availability}\label{sec:code}
 
@@ -317,6 +317,8 @@ runs check~(ii). The script \texttt{verify\_paper.py} reruns all checks and comp
 \bibitem{Men86} Menshikov, M. V.: Coincidence of critical points in percolation problems. \emph{Soviet Math. Dokl.} \textbf{33}, (1986), 856--859.
 
 \bibitem{PT00} P\"onitz, A. and Tittmann, P.: Improved upper bounds for self-avoiding walks in $\mathbb Z^d$. \emph{Electron. J. Combin.} \textbf{7}, (2000), Research Paper 21. \DOI{10.37236/1499}
+
+\bibitem{Qiu26} Qiu, Z.: Upper and lower bounds for the critical point of the three-dimensional Ising model. Preprint (2026). \ARXIV{2611.31872}
 
 \bibitem{RW07} Riordan, O. and Walters, M.: Rigorous confidence intervals for critical probabilities. \emph{Phys. Rev. E} \textbf{76}, (2007), 011110. \DOI{10.1103/PhysRevE.76.011110}
 

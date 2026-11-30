@@ -1,6 +1,7 @@
 \documentclass[ECP,preprint]{ejpecp}
 
 \usepackage{booktabs}
+\usepackage{xurl}
 
 \SHORTTITLE{A lower bound for cubic bond percolation}
 
@@ -266,11 +267,7 @@ Edge independence enters in Proposition~\ref{prop:path} and Lemma~\ref{lem:group
 
 \section{Code availability}\label{sec:code}
 
-The code is available at
-\begin{center}
-\url{https://github.com/whyihaveyou/cubic-bond-percolation-lower-bound}.
-\end{center}
-It consists of the Python program \texttt{certify.py}, a Python module \texttt{geometry.py} for chords, turns, detours and charges, and a C++17 program \texttt{row\_check.cpp} that builds the states and checks the rows. Only the Python standard library and a C++17 compiler are needed. The command
+The code is available at \url{https://github.com/whyihaveyou/cubic-bond-percolation-lower-bound}. It consists of the Python program \texttt{certify.py}, a Python module \texttt{geometry.py} for chords, turns, detours and charges, and a C++17 program \texttt{row\_check.cpp} that builds the states and checks the rows. Only the Python standard library and a C++17 compiler are needed. The command
 \begin{verbatim}
 python3 certify.py --memory 14 --p 1109/5000
 \end{verbatim}
